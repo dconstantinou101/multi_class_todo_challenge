@@ -13,8 +13,8 @@ class TodoList:
         
 
     def give_up(self):
-        # Returns:
-        #   Nothing
-        # Side-effects:
-        #   Marks all todos as complete
-        pass
+        for entry in self._todos:
+            if not entry.complete: entry.complete = True
+                
+
+        

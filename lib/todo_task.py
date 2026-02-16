@@ -5,6 +5,8 @@ class Todo:
     #   complete: a boolean representing whether the task is complete
 
     def __init__(self, task):
+        if not isinstance(task,str):
+            raise TypeError('The todo task must be a string: "Eat lunch"')
         self.task = task
         self.complete = False
         

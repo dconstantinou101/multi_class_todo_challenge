@@ -199,7 +199,7 @@ todo_list.add(todo_2)
 todo_list.add(todo_3)
 
 todo_list_1.complete
-todo_list.list_complete() #=> [todo_3]
+todo_list.list_complete() #=> [todo_1]
 
 """
 When I mark all todo tasks as complete
@@ -215,7 +215,7 @@ todo_list.add(todo_2)
 todo_list.add(todo_3)
 
 todo_list.give_up()
-todo_list.list_complete() #=> []
+todo_list.list_incomplete() #=> []
 
 """
 When I mark all todo tasks as complete
@@ -282,7 +282,13 @@ todo_1 = Todo("Take the bins out")
 todo_1.mark_complete()
 todo_1.complete #=> True
 
-
+"""
+When the todo is constructed with an incorrect
+argument type (not string).
+An TypeError is thrown
+"""
+todo_1 = Todo(Eat_lunch)
+error: 'The todo task must be a string: "Eat lunch"
 
 _Encode each example as a test. You can add to the above list as you go._
 

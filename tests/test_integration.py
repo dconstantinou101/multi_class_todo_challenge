@@ -37,7 +37,7 @@ def test_adds_a_todo_and_lists_completed_todos():
     assert todo_list.complete() == []
 
 """
-[4] When I add multiple todo's
+When I add multiple todo's
 And mark one as complete
 It is not included in the incomplete list
 """
@@ -52,3 +52,53 @@ def test_changing_a_todo_to_completed_not_in_incomplete_list():
 
     todo_1.mark_complete()
     assert todo_list.incomplete() == [todo_2, todo_3]
+"""
+When I add multiple todo's
+And mark one as complete
+It is included in the complete list
+"""
+def test_changing_a_todo_to_completed_shows_in_complete_list():
+    todo_list = TodoList()
+    todo_1 = Todo("Call tht dentist")
+    todo_2 = Todo("Take the bins out")
+    todo_3 = Todo("Water the plants")
+    todo_list.add(todo_1)
+    todo_list.add(todo_2)
+    todo_list.add(todo_3)
+
+    todo_1.mark_complete()
+    assert todo_list.complete() == [todo_1]
+
+"""
+When I mark all todo tasks as complete
+The incomplete tasks list is empty 
+
+"""
+def test_mark_all_todos_as_complete_returns_empty_incomplete_list():
+    todo_list = TodoList()
+    todo_1 = Todo("Call tht dentist")
+    todo_2 = Todo("Take the bins out")
+    todo_3 = Todo("Water the plants")
+    todo_list.add(todo_1)
+    todo_list.add(todo_2)
+    todo_list.add(todo_3)
+
+    todo_list.give_up()
+    assert todo_list.incomplete() == []
+
+"""
+When I mark all todo tasks as complete
+All todo tasks are shown in the completed list 
+
+"""
+def test_mark_all_todos_as_complete_all_in_complete_list():
+    todo_list = TodoList()
+    todo_1 = Todo("Call tht dentist")
+    todo_2 = Todo("Take the bins out")
+    todo_3 = Todo("Water the plants")
+    todo_list.add(todo_1)
+    todo_list.add(todo_2)
+    todo_list.add(todo_3)
+
+    todo_list.give_up()
+    assert todo_list.complete() == [todo_1, todo_2, todo_3]
