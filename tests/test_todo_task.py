@@ -36,4 +36,24 @@ def test_todo_initialisation_error_thrown_when_passed_non_string_task():
     with pytest.raises(TypeError) as error:
         todo_1 = Todo(["Eat lunch"])
     assert str(error.value) == 'The todo task must be a string: "Eat lunch"'
+
+"""
+When ToDo is passed an empty string
+It throws an error
+"""
     
+def test_todo_throws_error_with_empty_string_todo_task():
+    with pytest.raises(ValueError) as error:
+        Todo("")
+    assert str(error.value) == "The todo task cannot be an empty string!"
+
+"""
+When ToDo is passed an empty string with white space
+It throws an error
+
+"""
+
+def test_todo_throws_error_with_empty_string_and_whitespace_todo_task():
+    with pytest.raises(ValueError) as error:
+        Todo("    ")
+    assert str(error.value) == "The todo task cannot be an empty string!"

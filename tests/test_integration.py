@@ -126,5 +126,5 @@ it throws an error
 def test_add_errors_for_non_todo_type_0bject():
     todo_list = TodoList()
     with pytest.raises(TypeError) as error:
-        todo_list.add("non todo")
+        todo_list.add("non todo object")
     assert str(error.value) == "todo must be a todo instance"

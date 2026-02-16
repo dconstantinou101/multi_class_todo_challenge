@@ -233,6 +233,17 @@ todo_list.add(todo_3)
 todo_list_1.complete
 todo_list.list_completed() #=> []
 
+"""
+Given an empty todo list 
+Calling #give_up() to mark all entries as complete
+does not cause an error for complete or incomplete lists
+"""
+
+todo_list = TodoList()
+todo_list.give_up()
+todo_list.incomplete() #=> []
+todo_list.complete() #=> []
+
 #Validation tests
 
 """
@@ -240,9 +251,10 @@ When #add(todo) is passed
 a todo that is not a todo object
 it throws an error
 """
-def test_add_errors_for_non_todo_type_0bject():
-    todo_list = todoList()
-    with pytest.raises(TypeError)
+
+todo_list = todoList()
+todo_list.add("non todo object")
+#=> Error: "todo must be a todo instance"
 
 
 ```
@@ -301,7 +313,22 @@ argument type (not string).
 An TypeError is thrown
 """
 todo_1 = Todo(Eat_lunch)
-error: 'The todo task must be a string: "Eat lunch"
+#=> error: 'The todo task must be a string: "Eat lunch"
+
+"""
+When ToDo is passed an empty string
+It throws an error
+"""
+Todo("")
+#=>error: "The todo task cannot be an empty string!"
+
+"""
+When ToDo is passed an empty string with whitespace
+It throws an error
+"""
+Todo("   ")
+#=>error: "The todo task cannot be an empty string!"
+
 
 _Encode each example as a test. You can add to the above list as you go._
 
