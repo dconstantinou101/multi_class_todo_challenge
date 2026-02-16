@@ -1,0 +1,20 @@
+class TodoList:
+    def __init__(self):
+        self._todos = []
+
+    def add(self, todo):
+        return self._todos.append(todo)
+
+    def incomplete(self):
+        return self._todos
+
+    def complete(self):
+        return [entry for entry in self._todos if entry.complete == True]
+        
+
+    def give_up(self):
+        # Returns:
+        #   Nothing
+        # Side-effects:
+        #   Marks all todos as complete
+        pass

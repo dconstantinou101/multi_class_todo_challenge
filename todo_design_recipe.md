@@ -135,45 +135,55 @@ _Create examples of the classes being used together in different situations and
 combinations that reflect the ways in which the system will be used._
 
 ```python
-# EXAMPLE
+# Integration tests
+
 
 """
-When I add a todo task
+[1] When I add a todo task
 It will be reflected in the todo list
 """
-todo_list = ToDoList()
-todo_1 = ToDo("Call tht dentist")
+todo_list = TodoList()
+todo_1 = Todo("Call tht dentist")
 todo_list.add(todo_1)
-todo_list.list_incomplete() #=> [task_1]
+todo_list.incomplete() #=> [todo_1]
 
 """
-When I add multiple todo tasks
+[2] When I add multiple todo tasks
 It will be reflected in the todo list
 """
-todo_list = ToDoList()
-todo_1 = ToDo("Call tht dentist")
-todo_2 = ToDo("Take the bins out")
-todo_3 = ToDo("Water the plants")
+todo_list = TodoList()
+todo_1 = Todo("Call tht dentist")
+todo_2 = Todo("Take the bins out")
+todo_3 = Todo("Water the plants")
 todo_list.add(todo_1)
 todo_list.add(todo_2)
 todo_list.add(todo_3)
-todo_list.list_incomplete() #=> [todo_1, todo_2, todo_3]
+todo_list.incomplete() #=> [todo_1, todo_2, todo_3]
 
 """
-When I add multiple todo's
+[3] When I add a todo task
+It will not be included in the completed todo list
+"""
+todo_list = TodoList()
+todo_1 = Todo("Call tht dentist")
+todo_list.add(todo_1)
+todo_list.complete() == []
+
+"""
+[4] When I add multiple todo's
 And mark one as complete
 It is not listed in the incomplete list
 """
-todo_list = ToDoList()
-todo_1 = ToDo("Call tht dentist")
-todo_2 = ToDo("Take the bins out")
-todo_3 = ToDo("Water the plants")
+todo_list = TodoList()
+todo_1 = Todo("Call tht dentist")
+todo_2 = Todo("Take the bins out")
+todo_3 = Todo("Water the plants")
 todo_list.add(todo_1)
 todo_list.add(todo_2)
 todo_list.add(todo_3)
 
-todo_list_1.complete
-todo_list.list_incomplete() #=> [todo_2, todo_3]
+todo_1.complete
+todo_list.incomplete() #=> [todo_2, todo_3]
 
 """
 When I add multiple todo's
@@ -245,21 +255,22 @@ The compelete todo list is intialised to empty
 todo_list = ToDoList()
 todo_list.complete() #=> []
 
-# ToDo Unit Test
+# ToDo task Unit Test
 
 """
-When a todo is made with a task
+When a todo is created with a task
 The task is shown in the task property
 """
-todo_1 = ToDO("Take the bins out")
+todo_1 = Todo add("Take the bins out")
 todo_1.task == "Take the bins out"
 
 """
-When a todo is made with a task
-The task is initially set to incomplete (false)
+When a todo is created with a task
+The complete property is initally set to False 
 """
-todo_1 = ToDO("Take the bins out")
-todo_1.complete #=> False
+
+todo_1 = Todo("Take the bins out")
+todo_1.complete == False
 
 
 """
@@ -267,7 +278,7 @@ When a todo is made with a task
 And we mark it as complete
 It is complete
 """
-todo_1 = ToDO("Take the bins out")
+todo_1 = Todo("Take the bins out")
 todo_1.mark_complete()
 todo_1.complete #=> True
 

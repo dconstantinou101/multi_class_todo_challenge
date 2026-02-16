@@ -1,0 +1,27 @@
+from lib.todo_task import Todo
+
+"""
+When a todo is created with a task
+The task is shown in the task property
+"""
+def test_initally_sets_todo_task_property():
+    todo_1 = Todo("Take the bins out")
+    assert todo_1.task == "Take the bins out"
+
+"""
+When a todo is created with a task
+The complete property is initially set to False (incomple)
+"""
+def test_initally_sets_todo_complete_property():
+    todo_1 = Todo("Take the bins out")
+    assert todo_1.complete == False
+
+"""
+When a todo is made with a task
+And we mark it as complete
+The complete propertty is changed to True
+"""
+def test_mark_todo_complete():
+    todo_1 = Todo("Take the bins out")
+    todo_1.mark_complete()
+    assert todo_1.complete == True
