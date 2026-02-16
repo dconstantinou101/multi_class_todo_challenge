@@ -4,11 +4,9 @@ class Todo:
         if not isinstance(task,str):
             raise TypeError('The todo task must be a string: "Eat lunch"')
         
-        if task == "":
+        if task.strip() == "":
             raise ValueError('The todo task cannot be an empty string!')
         
-        if task == "    ":
-            raise ValueError('The todo task cannot be an empty string!')
         
         self.task = task
         self.complete = False
