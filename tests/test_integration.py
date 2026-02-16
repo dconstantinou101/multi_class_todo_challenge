@@ -105,6 +105,17 @@ def test_mark_all_todos_as_complete_all_in_complete_list():
     todo_list.give_up()
     assert todo_list.complete() == [todo_1, todo_2, todo_3]
 
+"""
+Given an empty todo list 
+Calling #give_up() to mark all entries as complete
+does not cause an error for complete or incomplete lists
+"""
+def test_give_up_on_empty_todo_list():
+    todo_list = TodoList()
+    todo_list.give_up()
+    assert todo_list.incomplete() == []
+    assert todo_list.complete() == []
+
 ###Validation tests
 
 """
