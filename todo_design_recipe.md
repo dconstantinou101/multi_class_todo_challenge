@@ -232,6 +232,19 @@ todo_list.add(todo_3)
 
 todo_list_1.complete
 todo_list.list_completed() #=> []
+
+#Validation tests
+
+"""
+When #add(todo) is passed
+a todo that is not a todo object
+it throws an error
+"""
+def test_add_errors_for_non_todo_type_0bject():
+    todo_list = todoList()
+    with pytest.raises(TypeError)
+
+
 ```
 
 ## 4. Create Examples as Unit Tests

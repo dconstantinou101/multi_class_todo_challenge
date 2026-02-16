@@ -1,5 +1,6 @@
 from lib.todo_list import TodoList
 from lib.todo_task import Todo
+import pytest
 
 """
 When I add a todo task
@@ -16,14 +17,15 @@ def test_adds_todo_and_lists_incomplete_todos():
 When I add multiple todo tasks
 It will be reflected in the todo incomplete list
 """
-todo_list = TodoList()
-todo_1 = Todo("Call tht dentist")
-todo_2 = Todo("Take the bins out")
-todo_3 = Todo("Water the plants")
-todo_list.add(todo_1)
-todo_list.add(todo_2)
-todo_list.add(todo_3)
-assert todo_list.incomplete() == [todo_1, todo_2, todo_3]
+def test_add_multiple_todos_and_lists_all_as_incomplete():
+    todo_list = TodoList()
+    todo_1 = Todo("Call tht dentist")
+    todo_2 = Todo("Take the bins out")
+    todo_3 = Todo("Water the plants")
+    todo_list.add(todo_1)
+    todo_list.add(todo_2)
+    todo_list.add(todo_3)
+    assert todo_list.incomplete() == [todo_1, todo_2, todo_3]
 
 """
 When I add a todo task
@@ -102,3 +104,16 @@ def test_mark_all_todos_as_complete_all_in_complete_list():
 
     todo_list.give_up()
     assert todo_list.complete() == [todo_1, todo_2, todo_3]
+
+###Validation tests
+
+"""
+When #add(todo) is passed
+a todo that is not a todo object
+it throws an error
+"""
+def test_add_errors_for_non_todo_type_0bject():
+    todo_list = TodoList()
+    with pytest.raises(TypeError) as error:
+        todo_list.add("non todo")
+    assert str(error.value) == "todo must be a todo instance"
