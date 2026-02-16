@@ -6,7 +6,7 @@ class TodoList:
         return self._todos.append(todo)
 
     def incomplete(self):
-        return self._todos
+        return [entry for entry in self._todos if entry.complete == False]
 
     def complete(self):
         return [entry for entry in self._todos if entry.complete == True]
