@@ -252,7 +252,7 @@ todo_list.incomplete() #=> []
 The compelete todo list is intialised to empty
 """
 
-todo_list = ToDoList()
+todo_list = TodoList()
 todo_list.complete() #=> []
 
 # ToDo task Unit Test
